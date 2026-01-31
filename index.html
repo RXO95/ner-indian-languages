@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Indic NER Analyzer</title>
+  <style>
+
+    * {
+      box-sizing: border-box;
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    body {
+      background: #0b0f1a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .app {
+      width: 720px;
+      max-width: 95%;
+    }
+
+    h1 {
+      text-align: center;
+      color: #7aa2ff;
+      margin-bottom: 8px;
+    }
+
+    p {
+      text-align: center;
+      color: #9aa2c0;
+      margin-bottom: 25px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 140px;
+      background: #11162a;
+      border: 1px solid #1f2750;
+      border-radius: 14px;
+      padding: 16px;
+      color: white;
+      font-size: 15px;
+      resize: none;
+    }
+
+    button {
+      margin-top: 18px;
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      font-size: 16px;
+      font-weight: 600;
+      background: linear-gradient(135deg, #6f8cff, #8a7cff);
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .results {
+      margin-top: 30px;
+    }
+
+    .entity {
+      background: #11162a;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tag {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .PER { background: #7aa2ff; color: #0b0f1a; }
+    .LOC { background: #4ade80; color: #052e16; }
+    .ORG { background: #facc15; color: #422006; }
+
+    .loading {
+      text-align: center;
+      color: #9aa2c0;
+      margin-top: 15px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="app">
+    <h1>Indic NER Analyzer</h1>
+    <p>Understand Indian languages & Hinglish text</p>
+
+    <textarea id="textInput"
+      placeholder="Type Hinglish / Hindi / Indian language sentence here..."></textarea>
+
+    <button onclick="analyze()">Analyze Text</button>
+
+    <div id="loading" class="loading"></div>
+
+    <div id="results" class="results"></div>
+  </div>
+
+<script>
+async function analyze() {
+  const text = document.getElementById("textInput").value.trim();
+  const resultsDiv = document.getElementById("results");
+  const loadingDiv = document.getElementById("loading");
+
+  resultsDiv.innerHTML = "";
+  loadingDiv.innerText = "Analyzing...";
+
+  if (!text) {
+    loadingDiv.innerText = "Please enter some text.";
+    return;
+  }
+
+  try {
+    const response = await fetch("http://127.0.0.1:8001/ner", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ text })
+    });
+
+    const data = await response.json();
+    loadingDiv.innerText = "";
+
+    if (data.entities.length === 0) {
+      resultsDiv.innerHTML = "<p>No entities detected.</p>";
+      return;
+    }
+
+    data.entities.forEach(ent => {
+      const div = document.createElement("div");
+      div.className = "entity";
+
+      div.innerHTML = `
+        <span>${ent.text}</span>
+        <span class="tag ${ent.label}">${ent.label}</span>
+      `;
+
+      resultsDiv.appendChild(div);
+    });
+
+  } catch (err) {
+    loadingDiv.innerText = "API not running or connection error.";
+  }
+}
+</script>
+
+</body>
+</html>
