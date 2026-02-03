@@ -86,6 +86,7 @@ This project addresses that gap by:
 - TypeScript
 - React Router v6
 - Firebase (Auth + Firestore)
+- HTML + CSS
 
 ### Model
 - XLM-RoBERTa (multilingual transformer)
