@@ -171,5 +171,7 @@ This project is intended for academic and research use. Licensing details can be
 
 This work builds on publicly available datasets and prior research in Indian language NER, code-mixed NLP, and multilingual transformers.
 
-
+## Author
+Rakshit Kumar
+Shreya Shinde
 
