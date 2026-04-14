@@ -1,4 +1,4 @@
-# Indic Multilingual Social Media NER
+# NERVAANI Social Media NER
 
 An end-to-end **multilingual Named Entity Recognition (NER) system for Indian languages and code-mixed social media text**, integrated into a Twitter/X-like web application with an explainable “Community Notes” style interface.
 
